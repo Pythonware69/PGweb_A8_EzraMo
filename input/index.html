@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .success-message {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Di Sleman Semua Teman</h1>
+    <p>This is a simple HTML page.</p>
+    <div id="successMessage" class="success-message">Data berhasil diinput!</div>
+    <form action="input.php" method="post" onsubmit="return validateForm(event)">
+        <label for="names">Names:</label>
+        <input type="text" id="kec" name="Kecamatan" required><br><br>
+        
+        <label for="longitude">Longitude:</label>
+        <input type="text" id="long" name="Longitude" required><br><br>
+        
+        <label for="latitude">Latitude:</label>
+        <input type="text" id="lat" name="Latitude" required><br><br>
+        
+        <label for="luas">Luas:</label>
+        <input type="text" id="luas" name="Luas" required><br><br>
+        
+        <label for="jml_pddk">Jumlah Penduduk:</label>
+        <input type="text" id="jml_pddk" name="Population" required><br><br>
+        
+        <input type="submit" value="Submit">
+    </form>
+    <p id="info"></p>
+
+    <script>
+    // Check for success parameter in URL
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('success')) {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            // Hide the message after 3 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        }
+    }
+
+    function validateForm(event) {
+        let luas = document.getElementById("luas").value;
+        let jml_pddk = document.getElementById("jml_pddk").value;
+        let long = document.getElementById("long").value;
+        let lat = document.getElementById("lat").value;
+        let text = "";
+        let isValid = true;
+
+        // Validate Luas
+        if(isNaN(luas) || luas < 1) {
+            text += "Luas harus berupa angka dan tak boleh negatif<br>";
+            isValid = false;
+        }
+
+        // Validate Jumlah Penduduk
+        if(isNaN(jml_pddk) || jml_pddk < 1) {
+            text += "Jumlah penduduk harus berupa angka dan tak boleh negatif<br>";
+            isValid = false;
+        }
+
+        // Validate Longitude
+        if(isNaN(long) || long < -180 || long > 180) {
+            text += "Longitude harus berupa angka antara -180 dan 180<br>";
+            isValid = false;
+        }
+
+        // Validate Latitude
+        if(isNaN(lat) || lat < -90 || lat > 90) {
+            text += "Latitude harus berupa angka antara -90 dan 90<br>";
+            isValid = false;
+        }
+
+        document.getElementById("info").innerHTML = text;
+        
+        if (!isValid) {
+            event.preventDefault();
+        }
+        return isValid;
+    }
+    </script>
+
+
+    
+    
+</body>
+</html>
